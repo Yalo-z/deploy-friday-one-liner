@@ -12,8 +12,8 @@ LIMIT = 140
 
 
 def main() -> None:
-    if not 1 <= len(ENTRY) <= LIMIT or "\n" in ENTRY:
-        raise ValueError("entry must be a single line within the limit")
+    if not 1 <= len(ENTRY) <= LIMIT or "\n" in ENTRY or ENTRY != ENTRY.strip():
+        raise ValueError("entry must be one trimmed line within the limit")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
